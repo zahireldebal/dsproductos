@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+@theme {
+  --color-verde: #0b5d2a;
+  --color-lima: #7ac61c;
+  --color-amarillo: #ffd400;
+  --color-naranja: #f97316;
+  --color-rojo: #c81611;
+  --color-crema: #fff6df;
+  --color-marron: #3b2115;
+  --font-display: "Bowlby One", sans-serif;
+  --font-sans: "Poppins", system-ui, sans-serif;
+  --font-mano: "Caveat", cursive;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+body { background: var(--color-crema); color: var(--color-marron); font-family: var(--font-sans); overflow-x: clip; }
+:focus-visible { outline: 3px solid var(--color-amarillo); outline-offset: 2px; box-shadow: 0 0 0 6px var(--color-marron); }
+
+.titulo { font-family: var(--font-display); line-height: 1.02; text-wrap: balance; }
+.pildora { display: inline-flex; align-items: center; gap: .4rem; border-radius: 999px; padding: .3rem .9rem; font-weight: 700; font-size: .8rem; }
+.boton { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 48px; border-radius: 999px; padding: .6rem 1.5rem; font-weight: 700; box-shadow: 0 4px 0 rgb(0 0 0 / .28); transition: transform .16s ease-out, box-shadow .16s ease-out; }
+.boton:active { transform: translateY(3px); box-shadow: 0 1px 0 rgb(0 0 0 / .28); }
+
+/* contorno amarillo tipo sticker */
+.sticker { filter: drop-shadow(4px 0 0 #ffd400) drop-shadow(-4px 0 0 #ffd400) drop-shadow(0 4px 0 #ffd400) drop-shadow(0 -4px 0 #ffd400) drop-shadow(0 18px 14px rgb(0 0 0 / .35)); }
+
+.rayos { background: repeating-conic-gradient(from 4deg at 50% 46%, rgb(255 255 255 / .09) 0 7deg, transparent 7deg 18deg); }
+.ondas { background-image: repeating-radial-gradient(circle at 100% 0, transparent 0 34px, rgb(255 255 255 / .07) 34px 56px); }
+
+/* borde mordido: color = sección siguiente */
+.mordida {
+  height: 30px; margin-top: -29px; position: relative; z-index: 5;
+  --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='30'%3E%3Cpath d='M0 30V6Q14 24 30 9Q44 28 64 12Q78 24 92 5Q100 1 110 3H150Q158 20 176 14Q186 30 204 15Q220 27 232 9Q246 20 260 6V30Z'/%3E%3C/svg%3E");
+  -webkit-mask: var(--m) repeat-x bottom / 260px 30px; mask: var(--m) repeat-x bottom / 260px 30px;
+}
+
+.franja { animation: correr 22s linear infinite; }
+.franja-caja:hover .franja { animation-play-state: paused; }
+@keyframes correr { to { transform: translateX(-50%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .franja { animation: none; }
+  .boton { transition: none; }
+}

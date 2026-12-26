@@ -1,0 +1,8 @@
+{
+  // Cloudflare Workers (solo archivos estáticos). También sirve para Cloudflare Pages.
+  "name": "dsproductos",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist"
+  }
+}

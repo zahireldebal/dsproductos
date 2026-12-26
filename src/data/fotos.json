@@ -1,0 +1,102 @@
+{
+ "bolsa-ajo": [
+  668,
+  888
+ ],
+ "bolsa-limon": [
+  675,
+  900
+ ],
+ "bolsa-picante": [
+  705,
+  900
+ ],
+ "bolsa-sal": [
+  674,
+  871
+ ],
+ "bolsa-trozitos": [
+  806,
+  900
+ ],
+ "bolsa-yuca-limon": [
+  612,
+  645
+ ],
+ "bolsa-yuca-sal": [
+  582,
+  896
+ ],
+ "campo-bolsa-en-mano": [
+  535,
+  1010
+ ],
+ "campo-cosecha-platano": [
+  700,
+  735
+ ],
+ "campo-platanal-bolsas": [
+  1080,
+  610
+ ],
+ "campo-platano-y-yuca": [
+  960,
+  151
+ ],
+ "logo-productos-ds": [
+  150,
+  150
+ ],
+ "materia-prima-chips": [
+  900,
+  700
+ ],
+ "modelo-gorra-ds": [
+  1030,
+  840
+ ],
+ "momento-campo-venezolano": [
+  720,
+  900
+ ],
+ "momento-crunch-que-rota": [
+  720,
+  900
+ ],
+ "momento-extingue-antojo": [
+  720,
+  900
+ ],
+ "momento-negocio-que-suena": [
+  720,
+  900
+ ],
+ "momento-nuevo-limon": [
+  720,
+  900
+ ],
+ "momento-pide-tu-favorito": [
+  720,
+  900
+ ],
+ "momento-precios-directos": [
+  720,
+  900
+ ],
+ "momento-quiero-de-ese": [
+  720,
+  900
+ ],
+ "textura-chips": [
+  1030,
+  430
+ ],
+ "toston-2": [
+  180,
+  174
+ ],
+ "toston-4": [
+  163,
+  158
+ ]
+}
