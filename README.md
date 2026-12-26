@@ -30,4 +30,5 @@ La versión de Node está en `.nvmrc`; las cabeceras, en `public/_headers`.
 ## Imágenes
 
 Las que usa la web están en `public/images/`. Su origen está en `material/inventario.md`.
-`npm run material` las regenera, pero necesita `material/originales/`, que no se sube al repositorio.
+`python scripts/variantes.py` crea las versiones livianas de `public/images/web/` (súbelas junto con `src/data/fotos.json`).
+`npm run material` las regenera todas, pero necesita `material/originales/`, que no se sube al repositorio.

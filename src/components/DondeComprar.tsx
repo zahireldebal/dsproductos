@@ -7,7 +7,7 @@ export function DondeComprar() {
   const visibles = filtro === 'Todas' ? zonas : zonas.filter(z => z.zona === filtro);
   return (
     <>
-      <section id="donde" className="bg-crema px-4 pb-24 pt-12 md:pt-20">
+      <section id="donde" className="diferida bg-crema px-4 pb-24 pt-12 md:pt-20">
         <div className="mx-auto max-w-6xl">
           <h2 className="titulo text-4xl text-verde md:text-6xl">Dónde comprar</h2>
           <div className="mt-6 flex flex-col gap-2 rounded-[2rem_0.5rem_2rem_0.5rem] bg-lima p-6 md:flex-row md:items-center md:gap-8 md:p-8">

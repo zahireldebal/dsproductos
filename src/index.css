@@ -22,10 +22,10 @@ body { background: var(--color-crema); color: var(--color-marron); font-family: 
 .boton { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 48px; border-radius: 999px; padding: .6rem 1.5rem; font-weight: 700; box-shadow: 0 4px 0 rgb(0 0 0 / .28); transition: transform .16s ease-out, box-shadow .16s ease-out; }
 .boton:active { transform: translateY(3px); box-shadow: 0 1px 0 rgb(0 0 0 / .28); }
 
-/* contorno amarillo tipo sticker */
-.sticker { filter: drop-shadow(4px 0 0 #ffd400) drop-shadow(-4px 0 0 #ffd400) drop-shadow(0 4px 0 #ffd400) drop-shadow(0 -4px 0 #ffd400) drop-shadow(0 18px 14px rgb(0 0 0 / .35)); }
+/* fuera de pantalla: el navegador no calcula su diseño hasta que hace falta */
+.diferida { content-visibility: auto; contain-intrinsic-size: auto 900px; }
 
-.rayos { background: repeating-conic-gradient(from 4deg at 50% 46%, rgb(255 255 255 / .09) 0 7deg, transparent 7deg 18deg); }
+.rayos { transform: translateZ(0); background: repeating-conic-gradient(from 4deg at 50% 46%, rgb(255 255 255 / .09) 0 7deg, transparent 7deg 18deg); }
 .ondas { background-image: repeating-radial-gradient(circle at 100% 0, transparent 0 34px, rgb(255 255 255 / .07) 34px 56px); }
 
 /* borde mordido: color = sección siguiente */

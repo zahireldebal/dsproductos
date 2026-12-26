@@ -5,10 +5,12 @@ export const wa = (mensaje: string) => `${marca.whatsapp}?text=${encodeURICompon
 
 type Foto = keyof typeof fotos;
 
-/** <img> con dimensiones fijas tomadas de fotos.json */
-export function Img({ nombre, alt, eager, ...resto }: { nombre: Foto; alt: string; eager?: boolean } & React.ImgHTMLAttributes<HTMLImageElement>) {
-  const [width, height] = fotos[nombre];
-  return <img src={`/images/${nombre}.webp`} alt={alt} width={width} height={height} loading={eager ? 'eager' : 'lazy'} decoding="async" draggable={false} {...resto} />;
+/** <img> con dimensiones fijas y srcset desde fotos.json (lo genera scripts/variantes.py) */
+export function Img({ nombre, alt, eager, sizes = '100vw', ...resto }: { nombre: Foto; alt: string; eager?: boolean } & React.ImgHTMLAttributes<HTMLImageElement>) {
+  const { w, h, anchos } = fotos[nombre];
+  const url = (a: number) => `/images/web/${nombre}-${a}.webp`;
+  return <img alt={alt} width={w} height={h} loading={eager ? 'eager' : 'lazy'} decoding="async" draggable={false} {...resto}
+    sizes={sizes} srcSet={anchos.map(a => `${url(a)} ${a}w`).join(', ')} src={url(anchos[anchos.length - 1])} />;
 }
 
 export const Mordida = ({ color }: { color: string }) => <div aria-hidden className="mordida" style={{ background: color }} />;

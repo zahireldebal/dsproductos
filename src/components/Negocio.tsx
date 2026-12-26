@@ -14,7 +14,7 @@ export function Negocio() {
     window.open(url, '_blank', 'noopener,noreferrer');
   };
   return (
-    <section id="negocio" className="ondas bg-verde px-4 py-16 text-white md:py-24">
+    <section id="negocio" className="diferida ondas bg-verde px-4 py-16 text-white md:py-24">
       <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[1.2fr_1fr]">
         <div>
           <h2 className="titulo text-4xl md:text-6xl">Lleva DS a tu negocio</h2>
@@ -26,7 +26,7 @@ export function Negocio() {
               </div>
             ))}
           </dl>
-          <Img nombre="campo-platanal-bolsas" alt="Tostones DS con ajo, picante y sal en un platanal" className="mt-8 w-full -rotate-1 rounded-3xl border-8 border-amarillo" />
+          <Img nombre="campo-platanal-bolsas" alt="Tostones DS con ajo, picante y sal en un platanal" sizes="(min-width: 1024px) 620px, 92vw" className="mt-8 w-full -rotate-1 rounded-3xl border-8 border-amarillo" />
         </div>
         <form onSubmit={enviar} onChange={() => setEnlace('')} className="self-start rounded-[2rem] bg-crema p-6 text-marron shadow-2xl md:p-8">
           <h3 className="titulo text-2xl">Quiero vender DS</h3>

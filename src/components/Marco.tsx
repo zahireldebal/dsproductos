@@ -9,7 +9,7 @@ export function Header() {
     <header className="sticky top-0 z-50 h-16 bg-crema shadow-[0_2px_0_rgb(59_33_21/.12)]">
       <div className="mx-auto flex h-full max-w-6xl items-center justify-between gap-2 px-3">
         <a href="#sabores" className="flex shrink-0 items-center gap-2">
-          <Img nombre="logo-productos-ds" alt="Productos DS C.A., ir al inicio" eager className="size-12" />
+          <Img nombre="logo-productos-ds" alt="Productos DS C.A., ir al inicio" eager sizes="48px" className="size-12" />
         </a>
         <nav aria-label="Principal" className="hidden gap-7 font-bold md:flex">
           {enlaces.map(([t, h]) => <a key={h} href={h} className="py-3 hover:text-verde">{t}</a>)}
@@ -54,7 +54,7 @@ export function Footer() {
     <footer className="bg-marron px-4 py-14 text-crema">
       <div className="mx-auto grid max-w-6xl gap-8 md:grid-cols-3">
         <div>
-          <Img nombre="logo-productos-ds" alt="" className="size-20" />
+          <Img nombre="logo-productos-ds" alt="" sizes="80px" className="size-20" />
           {marca.bio.map(t => <p key={t} className="mt-2">{t}</p>)}
         </div>
         <ul className="space-y-3">

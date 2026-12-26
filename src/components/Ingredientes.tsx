@@ -4,7 +4,7 @@ import { Img } from '../util';
 const svg = { viewBox: '0 0 100 100', className: 'w-full h-auto' };
 
 export function Pieza({ tipo, i }: { tipo: Ingrediente; i: number }) {
-  if (tipo === 'toston') return <Img nombre={i % 3 ? 'toston-4' : 'toston-2'} alt="" eager className="w-full h-auto" />;
+  if (tipo === 'toston') return <Img nombre={i % 3 ? 'toston-4' : 'toston-2'} alt="" eager fetchPriority="low" sizes="128px" className="w-full h-auto" />;
   if (tipo === 'limon') return (
     <svg {...svg}><circle cx="50" cy="50" r="46" fill="#4f9a12" /><circle cx="50" cy="50" r="39" fill="#f4f9d2" />
       {[0, 45, 90, 135, 180, 225, 270, 315].map(a => <path key={a} d="M50 46 L39 18 Q50 12 61 18 Z" fill="#c4e04a" transform={`rotate(${a} 50 50)`} />)}</svg>);

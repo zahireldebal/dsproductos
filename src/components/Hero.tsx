@@ -1,11 +1,15 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import useEmblaCarousel from 'embla-carousel-react';
-import { AnimatePresence, animate, motion, useMotionValue, useReducedMotion, useSpring, useTransform, type MotionValue } from 'motion/react';
+import { AnimatePresence, m, useMotionValue, useReducedMotion, useSpring, useTransform, type MotionValue } from 'motion/react';
 import { productos, type Producto } from '../data/productos';
 import { Img, wa } from '../util';
 import { Pieza } from './Ingredientes';
 
 const ESPERA = 6000;
+export const TAMANO_BOLSA = '(min-width: 1024px) 28vw, (min-width: 640px) 44vw, 68vw';
+declare const MINI: 'mini-sal';
+// posición de las vecinas antes de que el carrusel arranque
+const REPOSO: Record<number, React.CSSProperties> = { 1: { transform: 'translateY(8%) rotate(11deg) scale(.66)' }, 6: { transform: 'translateY(8%) rotate(-11deg) scale(.66)' } };
 const POSICIONES = [
   { left: '8%', top: '12%', w: 'w-16 md:w-28', fuerza: 34, giro: -20 },
   { left: '80%', top: '8%', w: 'w-12 md:w-24', fuerza: -26, giro: 24 },
@@ -17,19 +21,23 @@ function Flotante({ p, i, x, y }: { p: (typeof POSICIONES)[number] & { tipo: Pro
   const tx = useTransform(x, v => v * p.fuerza);
   const ty = useTransform(y, v => v * p.fuerza);
   return (
-    <motion.div className={`absolute ${p.w}`} style={{ left: p.left, top: p.top, x: tx, y: ty }}>
-      <motion.div initial={{ scale: 0, opacity: 0, rotate: p.giro - 60 }} animate={{ scale: 1, opacity: 1, rotate: p.giro }} exit={{ scale: 0, opacity: 0 }}
+    <m.div className={`absolute ${p.w}`} style={{ left: p.left, top: p.top, x: tx, y: ty }}>
+      <m.div initial={{ scale: 0, opacity: 0, rotate: p.giro - 60 }} animate={{ scale: 1, opacity: 1, rotate: p.giro }} exit={{ scale: 0, opacity: 0 }}
         transition={{ type: 'spring', duration: 0.7, bounce: 0.35, delay: i * 0.04 }} className="drop-shadow-lg">
         <Pieza tipo={p.tipo} i={i} />
-      </motion.div>
-    </motion.div>
+      </m.div>
+    </m.div>
   );
 }
 
 const Flecha = ({ d }: { d: string }) => <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d={d} /></svg>;
 
 export function Hero() {
-  const reducido = useReducedMotion();
+  // en el servidor no hay preferencias: se aplican después de hidratar
+  const preferencia = useReducedMotion();
+  const [montado, setMontado] = useState(false);
+  useEffect(() => setMontado(true), []);
+  const reducido = montado && !!preferencia;
   const [ref, api] = useEmblaCarousel({ loop: true, align: 'center', duration: reducido ? 0 : 28 });
   const [sel, setSel] = useState(0);
   const [andando, setAndando] = useState(true);
@@ -44,8 +52,9 @@ export function Hero() {
   const acomodar = useCallback(() => {
     if (!api) return;
     const marco = api.rootNode().getBoundingClientRect();
-    api.slideNodes().forEach((nodo, i) => {
-      const r = nodo.getBoundingClientRect();
+    // primero se lee todo y luego se escribe, para no forzar reflujos
+    const rects = api.slideNodes().map(n => n.getBoundingClientRect());
+    rects.forEach((r, i) => {
       const d = Math.max(-1.6, Math.min(1.6, (r.left + r.width / 2 - marco.left - marco.width / 2) / r.width));
       const lejos = Math.min(Math.abs(d), 1);
       const el = bolsas.current[i];
@@ -70,7 +79,7 @@ export function Hero() {
   useEffect(() => {
     if (primera.current) { primera.current = false; return; }
     const el = giros.current[sel];
-    if (el && !reducido) animate(el, { rotate: [-9, 0], scale: [0.9, 1] }, { type: 'spring', duration: 0.8, bounce: 0.5 });
+    if (el && !reducido) el.animate([{ transform: 'rotate(-9deg) scale(.9)' }, { transform: 'rotate(3deg) scale(1.03)', offset: .55 }, { transform: 'rotate(-1deg) scale(.99)', offset: .8 }, { transform: 'none' }], { duration: 650, easing: 'ease-out' });
     const fila = miniaturas.current;
     const activa = fila?.children[sel] as HTMLElement | undefined;
     if (fila && activa) fila.scrollTo({ left: activa.offsetLeft - fila.clientWidth / 2 + activa.clientWidth / 2, behavior: reducido ? 'auto' : 'smooth' });
@@ -89,7 +98,7 @@ export function Hero() {
   const pausaHover = { onPointerEnter: (e: React.PointerEvent) => { if (e.pointerType === 'mouse') setEncima(true); }, onPointerLeave: () => setEncima(false) };
 
   return (
-    <motion.section id="sabores" aria-roledescription="carrusel" aria-label="Sabores DS"
+    <m.section id="sabores" aria-roledescription="carrusel" aria-label="Sabores DS"
       className="relative flex h-[calc(100svh-64px)] max-h-[960px] min-h-[660px] flex-col overflow-hidden pb-9"
       initial={false} animate={{ backgroundColor: p.fondo, color: p.tinta }} transition={{ duration: 0.45 }}
       onPointerMove={e => { if (reducido || e.pointerType !== 'mouse') return; const r = e.currentTarget.getBoundingClientRect(); mx.set((e.clientX - r.left) / r.width - 0.5); my.set((e.clientY - r.top) / r.height - 0.5); }}
@@ -106,10 +115,10 @@ export function Hero() {
       <div className="relative min-h-0 flex-1" {...pausaHover}>
         <div aria-hidden className="pointer-events-none absolute inset-x-0 top-[6%] grid grid-cols-[100%] overflow-hidden md:top-[14%]">
           <AnimatePresence initial={false}>
-            <motion.span key={p.id} className="titulo justify-self-center whitespace-nowrap [grid-area:1/1]" style={{ fontSize: `min(${124 / p.gigante.length}vw, ${92 / p.gigante.length}rem)` }}
+            <m.span key={p.id} className="titulo justify-self-center whitespace-nowrap [grid-area:1/1]" style={{ fontSize: `min(${124 / p.gigante.length}vw, ${92 / p.gigante.length}rem)` }}
               initial={{ y: 60, opacity: 0 }} animate={{ y: 0, opacity: 0.24 }} exit={{ y: -60, opacity: 0 }} transition={{ duration: 0.35, ease: [0.23, 1, 0.32, 1] }}>
               {p.gigante}
-            </motion.span>
+            </m.span>
           </AnimatePresence>
         </div>
 
@@ -118,9 +127,9 @@ export function Hero() {
             {productos.map((q, i) => (
               <div key={q.id} className="relative h-full min-w-0 shrink-0 grow-0 basis-[70%] sm:basis-[46%] lg:basis-[30%]"
                 role="group" aria-roledescription="diapositiva" aria-label={`${i + 1} de ${productos.length}: ${q.nombre}`} aria-hidden={i !== sel}>
-                <div ref={el => { bolsas.current[i] = el; }} className="absolute inset-x-[3%] inset-y-[3%] will-change-transform">
+                <div ref={el => { bolsas.current[i] = el; }} style={REPOSO[i]} className="absolute inset-x-[3%] inset-y-[3%] will-change-transform">
                   <div ref={el => { giros.current[i] = el; }} className="flex size-full items-center justify-center">
-                    <Img nombre={q.foto} alt={`Bolsa de ${q.nombre}, color ${q.color}`} eager className="sticker h-full w-full object-contain" />
+                    <Img nombre={q.foto} alt={`Bolsa de ${q.nombre}, color ${q.color}`} eager fetchPriority={i === 0 ? 'high' : 'low'} sizes={TAMANO_BOLSA} className="h-full w-full object-contain" />
                   </div>
                 </div>
               </div>
@@ -152,7 +161,7 @@ export function Hero() {
             {productos.map((q, i) => (
               <button key={q.id} type="button" onClick={() => ir(() => api?.scrollTo(i))} aria-label={`Ver ${q.nombre}`} aria-current={i === sel}
                 className={`flex size-11 shrink-0 sm:size-14 items-center justify-center overflow-hidden rounded-xl border-[3px] sm:rounded-2xl transition-transform ${i === sel ? '-translate-y-1 border-amarillo' : 'border-white/70'}`} style={{ background: q.fondo }}>
-                <Img nombre={q.foto} alt="" eager className="h-[88%] w-auto object-contain" />
+                <Img nombre={q.foto.replace('bolsa-', 'mini-') as typeof MINI} alt="" eager sizes="56px" className="h-[88%] w-auto object-contain" />
               </button>
             ))}
           </div>
@@ -168,6 +177,6 @@ export function Hero() {
           </div>
         </div>
       </div>
-    </motion.section>
+    </m.section>
   );
 }

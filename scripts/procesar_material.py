@@ -119,9 +119,6 @@ don=cv2.imread('public/images/bolsa-picante.webp',cv2.IMREAD_UNCHANGED)
 guardar(poligono(sin_cartel('DglGDcEIbnJ_2.jpg',don,(160,478,920,858),40),
   [(6,0),(1060,0),(1044,150),(1024,320),(1012,500),(1015,700),(1025,900),(1040,1100),(1054,1300),(1058,1349),(20,1349),(22,1320),(46,1200),(80,1000),(86,800),(88,600),(84,450),(60,300),(26,150)]),'picante')
 for n in ['yuca-sal','trozitos']: guardar(cv2.imread(O+f'preparada-{n}.png',cv2.IMREAD_UNCHANGED),n)
-dims={os.path.basename(p)[:-5]:list(Image.open(p).size) for p in sorted(glob.glob('public/images/*.webp'))}
-json.dump(dims,open('src/data/fotos.json','w'),indent=1)
-print(dims)
 
 # --- Contornos afinados de las dos bolsas de yuca (quitan restos del fondo) ---
 def panel(pts,x0,y0,k,dx=0): return [(round(x0+(X-dx)/k),round(y0+Y/k)) for X,Y in pts]
@@ -136,7 +133,5 @@ mask=np.zeros(pre.shape[:2],np.uint8); cv2.fillPoly(mask,[np.array([(round((x-ox
 pre[:,:,3]=np.minimum(pre[:,:,3],mask)
 x,y,w,h=cv2.boundingRect(pre[:,:,3]); guardar(pre[y:y+h,x:x+w],'yuca-sal')
 
-# dimensiones para <img>
-dims={os.path.basename(p)[:-5]:list(Image.open(p).size) for p in sorted(glob.glob('public/images/*.webp'))}
-json.dump(dims,open('src/data/fotos.json','w'),indent=1)
-print(dims)
+# versiones para la web y src/data/fotos.json
+import runpy; runpy.run_path('scripts/variantes.py')
