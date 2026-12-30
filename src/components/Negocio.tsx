@@ -30,7 +30,7 @@ export function Negocio() {
         </div>
         <form onSubmit={enviar} onChange={() => setEnlace('')} className="self-start rounded-[2rem] bg-crema p-6 text-marron shadow-2xl md:p-8">
           <h3 className="titulo text-2xl">Quiero vender DS</h3>
-          <p className="mt-1 text-sm">Se abre WhatsApp con tu mensaje listo. Aquí no guardamos tus datos.</p>
+          <p className="mt-1 text-sm"><strong>Vendemos solo al mayor.</strong> Se abre WhatsApp con tu mensaje listo. Aquí no guardamos tus datos.</p>
           <label className="mt-4 block font-bold">Tu nombre<input name="nombre" required pattern=".*\S.*" autoComplete="name" className={campo} /></label>
           <label className="mt-4 block font-bold">Nombre del negocio<input name="negocio" required pattern=".*\S.*" autoComplete="organization" className={campo} /></label>
           <label className="mt-4 block font-bold">Ciudad<input name="ciudad" required pattern=".*\S.*" autoComplete="address-level2" className={campo} /></label>

@@ -35,7 +35,7 @@ await sig.focus(); const k = await nombre(); await p.keyboard.press('ArrowRight'
 await p.keyboard.press('ArrowLeft'); await espera(900); ok(k2 !== k && await nombre() === k, 'teclado: flechas izquierda y derecha');
 const d = await nombre(); await p.mouse.move(900, 350); await p.mouse.down(); await p.mouse.move(450, 350, { steps: 8 }); await p.mouse.up(); await espera(1200);
 ok(await nombre() !== d, 'arrastre cambia de sabor');
-const href = await p.getByRole('link', { name: 'Yo quiero DE ESE' }).getAttribute('href');
+const href = await p.getByRole('link', { name: 'Pedir al mayor' }).getAttribute('href');
 ok(href.startsWith('https://wa.me/584247540609?text=') && decodeURIComponent(href).includes(await nombre()), 'CTA menciona el sabor activo');
 
 await p.getByLabel('Tu nombre').fill('Ana Peña'); await p.getByLabel('Nombre del negocio').fill('Bodegón La Niña & Hijos');
@@ -65,7 +65,7 @@ const rr = await r.locator('#sabores h2').innerText(); await r.waitForTimeout(68
 ok(await r.locator('#sabores h2').innerText() === rr, 'reduced motion: sin autoplay');
 
 const f = await nueva();
-const flot = f.getByRole('link', { name: 'Escríbenos', exact: true });
+const flot = f.getByRole('link', { name: 'Ventas al mayor', exact: true });
 ok(await flot.count() === 0, 'botón flotante oculto en el hero');
 await f.locator('#donde').evaluate(e => e.scrollIntoView({ behavior: 'instant' })); await f.waitForTimeout(500);
 ok(await flot.isVisible(), 'botón flotante visible al bajar');

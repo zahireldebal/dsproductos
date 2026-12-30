@@ -133,5 +133,10 @@ mask=np.zeros(pre.shape[:2],np.uint8); cv2.fillPoly(mask,[np.array([(round((x-ox
 pre[:,:,3]=np.minimum(pre[:,:,3],mask)
 x,y,w,h=cv2.boundingRect(pre[:,:,3]); guardar(pre[y:y+h,x:x+w],'yuca-sal')
 
+# fuentes nítidas para uniformar.py
+import shutil
+for n in ['sal', 'ajo', 'picante']:
+    cv2.imwrite(O + f'hd-{n}.png', cv2.imread(f'public/images/bolsa-{n}.webp', cv2.IMREAD_UNCHANGED))
+
 # versiones para la web y src/data/fotos.json
-import runpy; runpy.run_path('scripts/variantes.py')
+import runpy; runpy.run_path('scripts/uniformar.py')

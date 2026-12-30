@@ -41,10 +41,10 @@ export function BotonFlotante() {
   }, []);
   if (!visible) return null;
   return (
-    <a href={wa('¡Hola, Productos DS! Quiero DE ESE.')} target="_blank" rel="noopener noreferrer"
+    <a href={wa('¡Hola, Productos DS! Quiero comprar al mayor para mi negocio.')} target="_blank" rel="noopener noreferrer"
       className="boton fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 border-2 border-crema bg-verde text-white">
       <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinejoin="round" aria-hidden><path d="M21 12a9 9 0 0 1-13.4 7.9L3 21l1.2-4.4A9 9 0 1 1 21 12Z" /></svg>
-      Escríbenos
+      Ventas al mayor
     </a>
   );
 }
@@ -56,6 +56,7 @@ export function Footer() {
         <div>
           <Img nombre="logo-productos-ds" alt="" sizes="80px" className="size-20" />
           {marca.bio.map(t => <p key={t} className="mt-2">{t}</p>)}
+          <p className="mt-2 font-bold text-amarillo">Ventas solo al mayor</p>
         </div>
         <ul className="space-y-3">
           <li><a className="underline underline-offset-4" href={wa('¡Hola, Productos DS!')} target="_blank" rel="noopener noreferrer">WhatsApp {marca.telefono}</a></li>

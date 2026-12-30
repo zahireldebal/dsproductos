@@ -10,6 +10,7 @@ export function DondeComprar() {
       <section id="donde" className="diferida bg-crema px-4 pb-24 pt-12 md:pt-20">
         <div className="mx-auto max-w-6xl">
           <h2 className="titulo text-4xl text-verde md:text-6xl">Dónde comprar</h2>
+          <p className="mt-3 max-w-xl text-lg">Productos DS vende solo al mayor. Tu bolsa la consigues en estas tiendas.</p>
           <div className="mt-6 flex flex-col gap-2 rounded-[2rem_0.5rem_2rem_0.5rem] bg-lima p-6 md:flex-row md:items-center md:gap-8 md:p-8">
             <p className="titulo text-4xl text-marron md:text-5xl">{nacional.nombre}</p>
             <p className="text-lg font-bold">{nacional.texto}</p>

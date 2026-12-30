@@ -151,8 +151,8 @@ export function Hero() {
           <p className="mx-auto mt-1 h-[3.2em] max-w-md text-sm leading-[1.6] md:text-base lg:mx-0">{p.descripcion}</p>
           <div className="mt-2 flex items-center justify-center gap-5 lg:justify-start">
             <a className="boton" style={{ background: p.boton, color: p.botonTinta }} target="_blank" rel="noopener noreferrer"
-            href={wa(`¡Hola, Productos DS! Yo quiero DE ESE: ${p.nombre}. ¿Dónde lo consigo?`)}>Yo quiero DE ESE</a>
-            <a href="#donde" className="py-3 text-sm font-bold underline underline-offset-4">¿Dónde hay?</a>
+            href={wa(`¡Hola, Productos DS! Quiero comprar al mayor para mi negocio: ${p.nombre}.`)}>Pedir al mayor</a>
+            <a href="#donde" className="py-3 text-sm font-bold underline underline-offset-4">Búscalo en tiendas</a>
           </div>
         </div>
 
